@@ -17,9 +17,9 @@ class StudentFactory extends Factory
     public function definition(): array
     {
         return [
-            'fname' => fake()->firstName(),
-            'lname' => fake()->lastName(),
-            'email' => fake()->unique()->safeEmail()
+            'fname' => $this->faker->firstName(),
+            'lname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
         ];
     }
 }

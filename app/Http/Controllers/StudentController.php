@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Student;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
-use App\Models\Student;
 
 class StudentController extends Controller
 {
@@ -13,9 +13,8 @@ class StudentController extends Controller
      */
     public function index()
     {
-        return view('students.index', [
-            'students' => Student::all()
-        ]);
+        $students = Student::all();
+        return view('students.index', compact('students'));
     }
 
     /**
@@ -31,8 +30,8 @@ class StudentController extends Controller
      */
     public function store(StoreStudentRequest $request)
     {
-        student::create($request->validated());
-        return redirect() -> route('students.index');
+        Student::create($request->validated());
+        return redirect()->route('students.index');
     }
 
     /**
@@ -66,6 +65,7 @@ class StudentController extends Controller
     public function destroy(Student $student)
     {
         $student->delete();
+
         return redirect()->route('students.index');
     }
 }

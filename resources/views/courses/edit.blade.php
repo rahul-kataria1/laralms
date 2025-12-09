@@ -1,15 +1,72 @@
-@extends('template')
+@extends('layouts.app')
+
 @section('content')
-<h3>Update Course</h3>
 
-<form action="{{ route('courses.update', $course->id) }}" method="POST">
-@method('PUT')
-{{ csrf_field() }}
-    <input type="text" class="form-control" name="courseName" value="{{ $course->courseName }}" required><br><br>
-    <input type="text"  class="form-control" name="courseCode" value="{{ $course->courseCode }}" required><br><br>
-    <input type="text"  class="form-control" name="faculty" value="{{ $course->faculty }}" required><br><br>
+<h1 class="mb-4">Edit Course</h1>
 
-    <button type="submit" class="btn btn-primary">Update Course</button>
-</form>
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <h5 class="fw-bold">Please fix the following errors:</h5>
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('courses.update', $course->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="mb-3">
+                <label class="form-label">Course Name</label>
+                <input 
+                    type="text"
+                    name="course_name"
+                    value="{{ old('course_name', $course->course_name) }}"
+                    class="form-control @error('course_name') is-invalid @enderror"
+                >
+                @error('course_name')
+                    <div class="text-danger mt-1">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Course Code</label>
+                <input 
+                    type="text"
+                    name="course_code"
+                    value="{{ old('course_code', $course->course_code) }}"
+                    class="form-control @error('course_code') is-invalid @enderror"
+                >
+                @error('course_code')
+                    <div class="text-danger mt-1">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea 
+                    name="description"
+                    rows="3"
+                    class="form-control @error('description') is-invalid @enderror"
+                >{{ old('description', $course->description) }}</textarea>
+
+                @error('description')
+                    <div class="text-danger mt-1">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Course</button>
+            <a href="{{ route('courses.index') }}" class="btn btn-secondary">Back</a>
+        </form>
+
+    </div>
+</div>
 
 @endsection

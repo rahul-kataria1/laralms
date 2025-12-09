@@ -1,28 +1,60 @@
-@extends('template')
+@extends('layouts.app')
+
 @section('content')
 
-<h1>All Courses</h1>
-<a href="{{ route('courses.create') }}" class="btn btn-outline-success">Add a Course</a> <br>
-@foreach ($courses as $course)
+<h1 class="mb-4">All Courses</h1>
 
-    <tr>
-        <td>{{ $course->courseCode }} - </td> <td>{{ $course->courseName }}</td>
-        
-        <td>
-            <a href="{{ route('courses.show', $course->id) }}" style="display:inline;" class="btn btn-primary">View</a>
-            <a href="{{ route('courses.edit', $course->id) }}" style="display:inline;" class="btn btn-outline-info">Edit</a>
-            <form action="{{ route('courses.destroy', $course->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this course?');">
-                {{ csrf_field() }}
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger" >Delete</button>
-                </form><br> <br>
-                </td>
-    </tr>
+<a href="{{ route('courses.create') }}" class="btn btn-primary mb-3">Add New Course</a>
 
-@endforeach
-</table>
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        @if ($courses->count() == 0)
+
+        <div class="text-center text-muted py-5 fs-4">
+            No courses available.
+        </div>
+
+        @else
+
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Course Name</th>
+                    <th>Course Code</th>
+                    <th>Description</th>
+                    <th width="180px">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach ($courses as $course)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $course->course_name }}</td>
+                    <td>{{ $course->course_code }}</td>
+                    <td>{{ Str::limit($course->description, 60) }}</td>
+
+                    <td>
+                        <a href="{{ route('courses.show', $course->id) }}" class="btn btn-sm btn-info text-white">View</a>
+                        <a href="{{ route('courses.edit', $course->id) }}" class="btn btn-sm btn-warning text-white">Edit</a>
+
+                        <form action="{{ route('courses.destroy', $course->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this course?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        @endif
+
+    </div>
+
+</div>
 
 @endsection
-
-
-

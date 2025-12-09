@@ -22,9 +22,9 @@ class StoreCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'courseName' => 'required|string',
-            'courseCode' => 'required|string',
-            'faculty' => 'required|string',
+            'course_name' => 'required|string|max:255',
+            'course_code' => 'required|string|max:50',
+            'description' => 'nullable|string',
         ];
     }
 }

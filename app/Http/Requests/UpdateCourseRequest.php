@@ -22,9 +22,7 @@ class UpdateCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'courseName' => 'required|string',
-            'courseCode' => 'required|string',
-            'faculty' => 'required|string',
+            //
         ];
     }
 }
