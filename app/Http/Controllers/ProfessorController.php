@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Professor;
 use App\Http\Requests\StoreProfessorRequest;
 use App\Http\Requests\UpdateProfessorRequest;
-use App\Models\Professor;
 
 class ProfessorController extends Controller
 {
@@ -13,7 +13,8 @@ class ProfessorController extends Controller
      */
     public function index()
     {
-        //
+        $professors = Professor::all();
+        return view('professors.index', compact('professors'));
     }
 
     /**
@@ -21,7 +22,7 @@ class ProfessorController extends Controller
      */
     public function create()
     {
-        //
+        return view('professors.create');
     }
 
     /**
@@ -29,7 +30,9 @@ class ProfessorController extends Controller
      */
     public function store(StoreProfessorRequest $request)
     {
-        //
+        Professor::create($request->validated());
+
+        return redirect()->route('professors.index');
     }
 
     /**
@@ -37,7 +40,9 @@ class ProfessorController extends Controller
      */
     public function show(Professor $professor)
     {
-        //
+        $professor->load('course');
+
+        return view('professors.show', compact('professor'));
     }
 
     /**
@@ -45,7 +50,7 @@ class ProfessorController extends Controller
      */
     public function edit(Professor $professor)
     {
-        //
+        return view('professors.edit', compact('professor'));
     }
 
     /**
@@ -53,7 +58,9 @@ class ProfessorController extends Controller
      */
     public function update(UpdateProfessorRequest $request, Professor $professor)
     {
-        //
+        $professor->update($request->validated());
+
+        return redirect()->route('professors.index');
     }
 
     /**
@@ -61,6 +68,8 @@ class ProfessorController extends Controller
      */
     public function destroy(Professor $professor)
     {
-        //
+        $professor->delete();
+
+        return redirect()->route('professors.index');
     }
 }
